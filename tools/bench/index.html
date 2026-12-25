@@ -1,0 +1,17 @@
+<!doctype html><meta charset="utf-8"><title>bench</title>
+<body style="margin:0;background:#222"><div id="box"></div>
+<script>
+// Stand-in for the network: the game's address is answered from memory.
+{
+  const net = window.fetch.bind(window);
+  const GAME = "https://media.boyslife.org/flashgames/pedrokick/pedrofu.swf";
+  window.fetch = window.__serve = async (i, o) => {
+    if (String(i?.url ?? i).split("?")[0] !== GAME) return net(i, o);
+    const r = new Response(await (await net("/game.swf" + location.search)).arrayBuffer(), { status: 200 });
+    Object.defineProperty(r, "url", { value: GAME });
+    return r;
+  };
+}
+</script>
+<script>if (!/mode=original|reuse=0/.test(location.search)) document.write(`<script src="/reuse.js"><\/script>`);</script>
+<script src="/patch-data.js"></script><script src="/patch.js"></script><script src="/bench.js"></script>

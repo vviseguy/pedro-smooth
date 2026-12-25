@@ -1,0 +1,4 @@
+# LF everywhere: release zips must be byte-identical whether a tag is
+# rebuilt on Windows or Linux.
+* text=auto eol=lf
+*.png binary
