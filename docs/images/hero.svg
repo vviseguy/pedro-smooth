@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 260" font-family="system-ui,-apple-system,'Segoe UI',sans-serif">
+<style>
+.m{animation:go 3s linear infinite}
+.slow{animation-timing-function:steps(30)}
+@keyframes go{to{transform:translateX(560px)}}
+@media (prefers-reduced-motion:reduce){.m{animation:none;transform:translateX(280px)}}
+</style>
+<defs><g id="i"><rect width="56" height="56" rx="11" fill="#fff"/><path d="M12 14l14 14-14 14h9l14-14-14-14zM29 14l14 14-14 14h9l14-14-14-14z" fill="#3a4aa3" transform="translate(-4 0)"/></g>
+<g id="hills"><path d="M0 104l70-46 60 30 90-58 80 52 70-34 90 48 80-60 90 50 90-28v46z" fill="#6f8fc0" opacity=".45"/></g></defs>
+<rect width="720" height="260" rx="14" fill="#3a4aa3"/>
+<use href="#hills" y="12"/><rect y="116" width="720" height="14" fill="#2b387f"/>
+<use href="#hills" y="142"/><path d="M0 246h720a14 14 0 0 1-14 14H14a14 14 0 0 1-14-14z" fill="#2b387f"/>
+<text x="24" y="34" fill="#fff" font-size="18" font-weight="600">Before: about 10 frames a second</text>
+<text x="24" y="164" fill="#f5be3c" font-size="18" font-weight="600">With Pedro Smooth: about 60</text>
+<g transform="translate(40 58)"><g class="m slow"><use href="#i"/></g></g>
+<g transform="translate(40 188)"><g class="m"><use href="#i"/></g></g>
+</svg>
